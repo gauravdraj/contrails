@@ -1,0 +1,36 @@
+name: Deploy empire.gauravraj.tech
+
+# Proxy Worker that serves hpasham12/empire-game (GitHub Pages) at
+# empire.gauravraj.tech. Lives here only because this repo holds the
+# CLOUDFLARE_API_TOKEN secret; it shares nothing with Contrails.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "empire-proxy/**"
+      - ".github/workflows/deploy-empire.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --test empire-proxy/index.test.js
+      - name: Deploy
+        working-directory: empire-proxy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 deploy
+      - name: Probe
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS https://empire.gauravraj.tech/ | grep -q '<title>Empire Game</title>'; then exit 0; fi
+            sleep 20
+          done
+          echo "::error::empire.gauravraj.tech did not serve the game"
+          exit 1

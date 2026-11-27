@@ -1,0 +1,5 @@
+name = "empire-proxy"
+main = "index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [{ pattern = "empire.gauravraj.tech", custom_domain = true }]
