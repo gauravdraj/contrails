@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harshita Pasham · Luxury Wedding Choreography</title>
+<meta name="description" content="Bespoke first dances, sangeet productions and family performances, choreographed for your story and taught to non-dancers with patience and polish. Destination weddings welcome.">
+<meta property="og:title" content="Harshita Pasham · Luxury Wedding Choreography">
+<meta property="og:description" content="Bespoke first dances and sangeet productions, from first rehearsal to the final bow.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harshitachoreo.gauravraj.tech/">
+<meta name="theme-color" content="#4a1520">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #f8f3ec;
+    --cream: #efe6d8;
+    --ink: #221a1a;
+    --muted: #6b5d58;
+    --wine: #4a1520;
+    --wine-deep: #2e0c13;
+    --gold: #b8935a;
+    --gold-soft: #d9bf8f;
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; margin: 0; }
+  h2 { font-size: clamp(36px, 5vw, 56px); }
+  h3 { font-size: 28px; }
+  .rule {
+    display: flex; align-items: center; gap: 14px; justify-content: center;
+    color: var(--gold); margin: 18px 0 0;
+  }
+  .rule::before, .rule::after { content: ""; height: 1px; width: 56px; background: currentColor; opacity: .6; }
+  .rule span { font-size: 10px; }
+
+  /* Nav */
+  header.nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    transition: background .3s, box-shadow .3s;
+  }
+  header.nav.solid { background: rgba(248, 243, 236, .96); box-shadow: 0 1px 0 rgba(74, 21, 32, .08); backdrop-filter: blur(8px); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { font-family: var(--serif); font-size: 24px; letter-spacing: .04em; text-decoration: none; color: var(--ivory); transition: color .3s; }
+  .brand em { font-style: italic; color: var(--gold-soft); }
+  header.nav.solid .brand { color: var(--wine); }
+  header.nav.solid .brand em { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    text-decoration: none; font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+    color: rgba(248, 243, 236, .88); transition: color .3s;
+  }
+  header.nav.solid .nav-links a { color: var(--ink); }
+  .nav-links a.cta { border: 1px solid currentColor; padding: 9px 18px; }
+  @media (max-width: 760px) { .nav-links a:not(.cta) { display: none; } }
+
+  /* Hero */
+  .hero {
+    min-height: 100svh;
+    display: grid; place-items: center; text-align: center;
+    color: var(--ivory);
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201, 166, 107, .22), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 85% 100%, rgba(122, 32, 48, .55), transparent 70%),
+      linear-gradient(160deg, var(--wine) 0%, var(--wine-deep) 100%);
+    position: relative; overflow: hidden;
+    padding: 120px 0 80px;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 88px 28px 28px;
+    border: 1px solid rgba(217, 191, 143, .35);
+    pointer-events: none;
+  }
+  @media (max-width: 760px) { .hero::after { inset: 80px 14px 14px; } }
+  .hero h1 { font-size: clamp(44px, 5.8vw, 72px); font-weight: 400; margin: 22px auto; max-width: 1100px; }
+  .hero h1 em { color: var(--gold-soft); display: block; }
+  .price, .row span:last-child { font-variant-numeric: lining-nums; }
+  .hero p.lede { max-width: 620px; margin: 0 auto 40px; font-size: 18px; color: rgba(248, 243, 236, .82); }
+  .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; text-decoration: none; cursor: pointer;
+    font-family: var(--sans); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; font-weight: 500;
+    padding: 16px 30px; border: 1px solid var(--gold); transition: background .25s, color .25s;
+  }
+  .btn.gold { background: var(--gold); color: var(--wine-deep); }
+  .btn.gold:hover { background: var(--gold-soft); }
+  .btn.ghost { color: var(--ivory); }
+  .btn.ghost:hover { background: rgba(217, 191, 143, .15); }
+  .btn.wine { background: var(--wine); border-color: var(--wine); color: var(--ivory); }
+  .btn.wine:hover { background: var(--wine-deep); }
+  .hero .meta { margin-top: 56px; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: rgba(217, 191, 143, .85); }
+
+  section { padding: 110px 0; }
+  .center { text-align: center; }
+  .intro { max-width: 760px; margin: 26px auto 0; color: var(--muted); font-size: 18px; }
+
+  /* Pillars */
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 72px; }
+  .pillar .num { font-family: var(--serif); font-style: italic; font-size: 40px; color: var(--gold); line-height: 1; }
+  .pillar h3 { margin: 14px 0 12px; }
+  .pillar p { margin: 0; color: var(--muted); }
+  @media (max-width: 860px) { .pillars { grid-template-columns: 1fr; gap: 40px; } }
+
+  /* Quote band */
+  .band { background: var(--cream); padding: 90px 0; text-align: center; }
+  .band blockquote {
+    margin: 0 auto; max-width: 860px;
+    font-family: var(--serif); font-style: italic; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.3; color: var(--wine);
+  }
+
+  /* Rates */
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 72px; align-items: stretch; }
+  .tier {
+    background: #fffdf9; border: 1px solid rgba(184, 147, 90, .35);
+    padding: 44px 34px 38px; display: flex; flex-direction: column; position: relative;
+  }
+  .tier.feature { background: var(--wine); color: var(--ivory); border-color: var(--wine); }
+  .tier.feature .tier-sub, .tier.feature li { color: rgba(248, 243, 236, .8); }
+  .tier .badge {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--wine-deep); font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
+    padding: 5px 14px; font-weight: 500; white-space: nowrap;
+  }
+  .tier h3 { font-size: 32px; }
+  .tier-sub { color: var(--muted); margin: 6px 0 26px; font-size: 15px; }
+  .price { font-family: var(--serif); font-size: 52px; line-height: 1; color: var(--wine); }
+  .tier.feature .price { color: var(--gold-soft); }
+  .price small { font-family: var(--sans); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 8px; }
+  .tier ul { list-style: none; padding: 0; margin: 28px 0 0; flex: 1; }
+  .tier li { padding: 10px 0 10px 22px; border-top: 1px solid rgba(184, 147, 90, .22); position: relative; font-size: 15.5px; color: var(--muted); }
+  .tier li::before { content: "◆"; position: absolute; left: 0; top: 11px; font-size: 8px; color: var(--gold); }
+  .tier .btn { margin-top: 30px; text-align: center; }
+  .tier:not(.feature) .btn { color: var(--wine); border-color: var(--wine); }
+  .tier:not(.feature) .btn:hover { background: var(--wine); color: var(--ivory); }
+  @media (max-width: 960px) { .tiers { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; gap: 34px; } }
+
+  .alacarte { margin: 80px auto 0; max-width: 820px; }
+  .alacarte h3 { text-align: center; margin-bottom: 28px; }
+  .row { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid rgba(184, 147, 90, .3); }
+  .row span:first-child { color: var(--ink); }
+  .row span:last-child { font-family: var(--serif); font-size: 21px; color: var(--wine); white-space: nowrap; }
+  .fine { text-align: center; color: var(--muted); font-size: 14.5px; margin-top: 28px; }
+
+  /* Process */
+  .process { background: var(--wine-deep); color: var(--ivory); }
+  .process .intro { color: rgba(248, 243, 236, .72); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; margin-top: 70px; counter-reset: step; }
+  .step { border-top: 1px solid rgba(217, 191, 143, .45); padding-top: 26px; }
+  .step::before { counter-increment: step; content: "0" counter(step); font-family: var(--serif); font-style: italic; color: var(--gold-soft); font-size: 30px; }
+  .step h3 { font-size: 26px; margin: 10px 0 10px; }
+  .step p { margin: 0; color: rgba(248, 243, 236, .72); font-size: 15.5px; }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+
+  /* FAQ */
+  .faq { max-width: 820px; margin: 60px auto 0; }
+  details { border-bottom: 1px solid rgba(184, 147, 90, .35); padding: 22px 0; }
+  summary { cursor: pointer; list-style: none; font-family: var(--serif); font-size: 24px; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--gold); font-family: var(--sans); font-weight: 300; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 14px 0 0; }
+
+  /* Inquire */
+  .inquire { background: var(--cream); }
+  form { max-width: 760px; margin: 56px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; }
+  label { display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  input, select, textarea {
+    font: inherit; font-size: 16px; letter-spacing: normal; text-transform: none; color: var(--ink); font-weight: 400;
+    background: #fffdf9; border: 1px solid rgba(184, 147, 90, .45); padding: 14px 14px; border-radius: 0; width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
+  .full { grid-column: 1 / -1; }
+  form .btn { justify-self: center; border: 0; }
+  .direct { text-align: center; margin-top: 26px; color: var(--muted); font-size: 15px; }
+  .direct a { color: var(--wine); }
+  @media (max-width: 640px) { form { grid-template-columns: 1fr; } }
+
+  footer { background: var(--wine-deep); color: rgba(248, 243, 236, .6); text-align: center; padding: 56px 0; font-size: 13px; letter-spacing: .12em; }
+  footer .brand { color: var(--ivory); display: inline-block; margin-bottom: 10px; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">Harshita <em>Pasham</em></a>
+    <nav class="nav-links">
+      <a href="#approach">Approach</a>
+      <a href="#rates">Rates</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a class="cta" href="#inquire">Inquire</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Wedding &amp; Sangeet Choreography</div>
+      <h1>Choreography for the moments <em>everyone remembers.</em></h1>
+      <p class="lede">Bespoke first dances, sangeet productions and family performances, designed around your story and taught to non-dancers with patience and polish.</p>
+      <div class="btns">
+        <a class="btn gold" href="#inquire">Check your date</a>
+        <a class="btn ghost" href="#rates">View rates</a>
+      </div>
+      <div class="meta">First dances · Sangeets · Destination weddings</div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap center">
+      <div class="eyebrow reveal">The approach</div>
+      <h2 class="reveal">Your story, set to movement</h2>
+      <div class="rule"><span>◆</span></div>
+      <p class="intro reveal">A wedding dance is not a recital. It is three minutes when every guest is watching, and it should look effortless, feel like you, and leave the room on its feet. Every routine is built from a blank page for your songs, your people and your stage.</p>
+      <div class="pillars">
+        <div class="pillar reveal">
+          <div class="num">i.</div>
+          <h3>Designed for you</h3>
+          <p>Original choreography for every couple and every song. Nothing recycled, nothing off the shelf, and nothing that asks you to be someone you are not.</p>
+        </div>
+        <div class="pillar reveal">
+          <div class="num">ii.</div>
+          <h3>Built for non-dancers</h3>
+          <p>Taught in counts, at your pace, with filmed practice videos after every session, so aunties in Houston and cousins in London rehearse the same steps.</p>
+        </div>
+        <div class="pillar reveal">
+          <div class="num">iii.</div>
+          <h3>Directed on the night</h3>
+          <p>A running order that keeps the energy high, cue sheets for your DJ and lighting team, and calm backstage direction so you can simply enjoy it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap">
+      <blockquote class="reveal">“The goal is simple: when the music starts, you stop thinking about the steps and start enjoying the moment.”</blockquote>
+    </div>
+  </div>
+
+  <section id="rates">
+    <div class="wrap center">
+      <div class="eyebrow reveal">Experiences &amp; rates</div>
+      <h2 class="reveal">Three ways to begin</h2>
+      <div class="rule"><span>◆</span></div>
+      <p class="intro reveal">Starting rates for 2027 weddings. Every proposal is tailored to your performers, your venue and your timeline.</p>
+
+      <div class="tiers">
+        <article class="tier reveal">
+          <h3>The First Dance</h3>
+          <p class="tier-sub">For the couple</p>
+          <div class="price"><small>From</small>$1,950</div>
+          <ul>
+            <li>Custom choreography, up to 3½ minutes</li>
+            <li>Professional music edit of your song</li>
+            <li>Five private 60-minute sessions, in person or virtual</li>
+            <li>Filmed practice videos after every session</li>
+            <li>Lifts, dips and a signature finish, if you dare</li>
+            <li>Final run-through at your venue or on the day</li>
+          </ul>
+          <a class="btn" href="#inquire" data-service="The First Dance">Inquire</a>
+        </article>
+
+        <article class="tier feature reveal">
+          <div class="badge">Signature</div>
+          <h3>The Sangeet</h3>
+          <p class="tier-sub">For the couple and the families</p>
+          <div class="price"><small>From</small>$4,800</div>
+          <ul>
+            <li>Up to six performances: couple, solos, family and friends</li>
+            <li>Eighteen rehearsal hours across all groups</li>
+            <li>One mixed master track with every cut and transition</li>
+            <li>Running order and MC script outline</li>
+            <li>Video tutorials for out-of-town performers</li>
+            <li>Day-of show direction, up to six hours on site</li>
+          </ul>
+          <a class="btn gold" href="#inquire" data-service="The Sangeet">Inquire</a>
+        </article>
+
+        <article class="tier reveal">
+          <h3>The Grand Production</h3>
+          <p class="tier-sub">For a show your guests will talk about</p>
+          <div class="price"><small>From</small>$8,500</div>
+          <ul>
+            <li>Up to twelve performances, from bridal entrance to grand finale</li>
+            <li>Thirty rehearsal hours with an assistant choreographer</li>
+            <li>Custom mashups, voice-overs and dialogue cuts</li>
+            <li>Stage blocking and tech rehearsal at your venue</li>
+            <li>Cue sheets for DJ, lighting and videographer</li>
+            <li>Full-event direction for sangeet and baraat entrance</li>
+          </ul>
+          <a class="btn" href="#inquire" data-service="The Grand Production">Inquire</a>
+        </article>
+      </div>
+
+      <div class="alacarte reveal">
+        <h3>À la carte</h3>
+        <div class="row"><span>Private session, in person or virtual</span><span>$175 / hour</span></div>
+        <div class="row"><span>Additional performance, with two teaching sessions</span><span>$450</span></div>
+        <div class="row"><span>Bridal entrance or surprise performance</span><span>from $650</span></div>
+        <div class="row"><span>Custom music mix or mashup</span><span>$150 / track</span></div>
+        <div class="row"><span>Destination weddings, per on-site day</span><span>$950 + travel</span></div>
+        <div class="row"><span>Bookings inside eight weeks of the event</span><span>+25%</span></div>
+      </div>
+      <p class="fine reveal">A 40% retainer reserves your date; the balance is due 30 days before your first event. Destination travel, lodging and meals are billed at cost.</p>
+    </div>
+  </section>
+
+  <section id="process" class="process">
+    <div class="wrap center">
+      <div class="eyebrow reveal">The process</div>
+      <h2 class="reveal">From first call to final bow</h2>
+      <div class="rule"><span>◆</span></div>
+      <p class="intro reveal">Sangeet productions are best booked three to six months ahead; first dances, two to three.</p>
+      <div class="steps" style="text-align:left">
+        <div class="step reveal"><h3>Consultation</h3><p>A complimentary 30-minute call about your vision, your performers and your dates.</p></div>
+        <div class="step reveal"><h3>Design</h3><p>Song selection, mixes and a running order, then choreography built for the people dancing it.</p></div>
+        <div class="step reveal"><h3>Rehearse</h3><p>Private and group sessions, in person or virtual, with practice videos between every one.</p></div>
+        <div class="step reveal"><h3>Showtime</h3><p>Tech run-through, backstage cues and direction on the night. You just dance.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="center">
+        <div class="eyebrow reveal">Questions</div>
+        <h2 class="reveal">Good to know</h2>
+        <div class="rule"><span>◆</span></div>
+      </div>
+      <div class="faq">
+        <details class="reveal">
+          <summary>We have never danced. Is that a problem?</summary>
+          <p>Not at all. Most couples have not. Choreography is designed around what you can do comfortably, then polished until it looks like you have been dancing for years.</p>
+        </details>
+        <details class="reveal">
+          <summary>Our family lives all over the world. How do rehearsals work?</summary>
+          <p>Every performance is filmed with counts and music, and virtual sessions fill the gaps. In-person rehearsals then focus on formations and stage presence rather than learning steps.</p>
+        </details>
+        <details class="reveal">
+          <summary>Do you travel for destination weddings?</summary>
+          <p>Yes. Destination days are billed per on-site day plus travel and lodging, and most of the teaching happens before anyone boards a plane.</p>
+        </details>
+        <details class="reveal">
+          <summary>Can you work with our DJ, planner and videographer?</summary>
+          <p>Yes. Every package with day-of direction includes cue sheets and coordination with your vendors, so lighting, music and cameras all hit the same moment.</p>
+        </details>
+        <details class="reveal">
+          <summary>How far ahead should we book?</summary>
+          <p>Three to six months for a sangeet, two to three for a first dance. Shorter timelines are possible when the calendar allows, with a rush fee.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="inquire" class="inquire">
+    <div class="wrap center">
+      <div class="eyebrow reveal">Inquire</div>
+      <h2 class="reveal">Let's check your date</h2>
+      <div class="rule"><span>◆</span></div>
+      <p class="intro reveal">Share a few details and you will hear back within two days with availability and a tailored proposal.</p>
+      <form id="inquiry" novalidate>
+        <label>Your names<input name="name" autocomplete="name" required placeholder="Priya &amp; Arjun"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Wedding date<input name="date" type="date"></label>
+        <label>Venue or city<input name="venue" placeholder="Napa, Cancún, Udaipur…"></label>
+        <label>Experience
+          <select name="service">
+            <option>The First Dance</option>
+            <option selected>The Sangeet</option>
+            <option>The Grand Production</option>
+            <option>Something custom</option>
+          </select>
+        </label>
+        <label>Number of performers<input name="performers" inputmode="numeric" placeholder="e.g. 25"></label>
+        <label class="full">Tell me about your celebration<textarea name="message" rows="5" placeholder="Songs you love, the events you are planning, who will be dancing…"></textarea></label>
+        <button class="btn wine full" type="submit">Send inquiry</button>
+      </form>
+      <p class="direct">Or write directly: <a id="direct-email" href="#inquire">email Harshita</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="brand">Harshita <em>Pasham</em></div>
+  <div>Luxury wedding choreography · First dances · Sangeets · Destination weddings</div>
+  <div style="margin-top:14px">© <span id="year">2026</span> Harshita Pasham</div>
+</footer>
+
+<script>
+  const address = ["hpasham12", "gmail.com"].join("@");
+  const direct = document.getElementById("direct-email");
+  direct.href = "mailto:" + address + "?subject=" + encodeURIComponent("Wedding choreography inquiry");
+  direct.textContent = address;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("solid", window.scrollY > 40);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  const form = document.getElementById("inquiry");
+  document.querySelectorAll("[data-service]").forEach((a) => a.addEventListener("click", () => {
+    form.elements.service.value = a.dataset.service;
+  }));
+
+  form.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const f = form.elements;
+    if (!f.name.value.trim() || !f.email.checkValidity() || !f.email.value.trim()) {
+      (f.name.value.trim() ? f.email : f.name).focus();
+      return;
+    }
+    const lines = [
+      "Names: " + f.name.value.trim(),
+      "Email: " + f.email.value.trim(),
+      "Wedding date: " + (f.date.value || "not set yet"),
+      "Venue or city: " + (f.venue.value.trim() || "-"),
+      "Experience: " + f.service.value,
+      "Performers: " + (f.performers.value.trim() || "-"),
+      "",
+      f.message.value.trim(),
+    ];
+    const subject = "Wedding choreography inquiry: " + f.service.value + (f.date.value ? " (" + f.date.value + ")" : "");
+    window.location.href = "mailto:" + address + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  });
+</script>
+</body>
+</html>

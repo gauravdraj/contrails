@@ -1,0 +1,35 @@
+name: Deploy harshitachoreo.gauravraj.tech
+
+# Static site for Harshita's wedding choreography. Lives here only because this
+# repo holds the CLOUDFLARE_API_TOKEN secret; it shares nothing with Contrails.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "harshita-choreo/**"
+      - ".github/workflows/deploy-harshita-choreo.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --test harshita-choreo/site.test.js
+      - name: Deploy
+        working-directory: harshita-choreo
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 deploy
+      - name: Probe
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9; do
+            if curl -fsS https://harshitachoreo.gauravraj.tech/ | grep -q 'Luxury Wedding Choreography'; then exit 0; fi
+            sleep 20
+          done
+          echo "::error::harshitachoreo.gauravraj.tech did not serve the site"
+          exit 1
