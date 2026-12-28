@@ -33,6 +33,16 @@ test("the pages link to each other and the share image exists", () => {
   assert.ok(existsSync(at("./public/share.png")));
 });
 
+test("every photo exists, has alt text and appears in both languages", () => {
+  const imgs = (h) => [...h.matchAll(/<img src="([^"]+)"[^>]*alt="([^"]*)"/g)];
+  assert.deepEqual(imgs(pages.en).map((m) => m[1]), imgs(pages.hi).map((m) => m[1]));
+  assert.equal(imgs(pages.en).length, 7);
+  for (const h of Object.values(pages)) for (const [, src, alt] of imgs(h)) {
+    assert.ok(alt, src);
+    assert.ok(existsSync(at(`./public${src}`)), src);
+  }
+});
+
 test("no phone number or email address is published", () => {
   for (const html of Object.values(pages)) {
     const text = html.replace(/<[^>]+>/g, " ");
