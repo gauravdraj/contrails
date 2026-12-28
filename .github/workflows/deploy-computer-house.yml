@@ -1,0 +1,36 @@
+name: Deploy computerhouse.gauravraj.tech
+
+# Draft site for Computer House, a laptop shop in Dhanbad. Lives here only
+# because this repo holds the CLOUDFLARE_API_TOKEN secret; it shares nothing
+# with Contrails.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "computer-house/**"
+      - ".github/workflows/deploy-computer-house.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --test computer-house/site.test.js
+      - name: Deploy
+        working-directory: computer-house
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 deploy
+      - name: Probe
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9; do
+            if curl -fsS https://computerhouse.gauravraj.tech/ | grep -q 'Urmila Tower'; then exit 0; fi
+            sleep 20
+          done
+          echo "::error::computerhouse.gauravraj.tech did not serve the site"
+          exit 1
