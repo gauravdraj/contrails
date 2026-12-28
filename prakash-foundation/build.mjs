@@ -33,6 +33,9 @@ const en = {
     ["March 2025", `The computer centres are now in six places, with sewing lessons alongside, and an online computer class has begun.${c(4)}`],
     ["July 2025", `Thirty girls from across the district receive ₹3,000, a smartphone and a login for the online coaching service Physics Wallah. The award is held with a local group, Diamonds of Tundi Sangh.${c(5, 6)}`],
   ],
+  picH: "The 2024 award in pictures",
+  pic: "Posted by the Atal Community Innovation Centre at IIT (ISM) Dhanbad, which hosted the day with the foundation.",
+  picLink: "See the post on LinkedIn",
   howH: "How the scholarship works",
   how: [
     ["A student applies after Class 10", `She needs at least 85% in her Class 10 exams, a place in the science stream for Class 11, and a family that would struggle to pay.${c(1)}`],
@@ -80,6 +83,9 @@ const hi = {
     ["मार्च 2025", `कंप्यूटर केंद्र छह जगहों तक पहुँचे। वहाँ सिलाई भी सिखाई जाती है, और ऑनलाइन कंप्यूटर कक्षा भी शुरू हुई।${c(4)}`],
     ["जुलाई 2025", `ज़िले की 30 छात्राओं को ₹3,000, स्मार्टफोन और ऑनलाइन कोचिंग के लिए फिजिक्स वाला की आईडी मिली। यह कार्यक्रम स्थानीय संस्था डायमंड्स ऑफ टुंडी संघ के साथ हुआ।${c(5, 6)}`],
   ],
+  picH: "तस्वीरों में 2024 का कार्यक्रम",
+  pic: "ये तस्वीरें आईआईटी (आईएसएम) धनबाद के अटल कम्युनिटी इनोवेशन सेंटर ने साझा की हैं, जिसने फाउंडेशन के साथ यह कार्यक्रम किया।",
+  picLink: "लिंक्डइन पर पोस्ट देखें",
   howH: "छात्रवृत्ति कैसे मिलती है",
   how: [
     ["दसवीं के बाद आवेदन", `छात्रा के दसवीं में कम से कम 85% अंक हों, ग्यारहवीं में विज्ञान में दाखिला हो, और परिवार आर्थिक रूप से कमज़ोर हो।${c(1)}`],
@@ -109,6 +115,9 @@ const hi = {
   srcH: "स्रोत",
   foot: "यह वेबसाइट संस्थापक का परिवार चलाता है और ऊपर दी गई प्रकाशित रिपोर्टों के आधार पर बनी है। आखिरी अपडेट: दिसंबर 2026।",
 };
+
+// LinkedIn's own embed of the co-host's post, so the photos stay the poster's.
+const POST = "urn:li:ugcPost:7204087692769263616";
 
 const lamp = (i) => `<svg viewBox="0 0 40 40" style="--i:${i}"><path class="flame" d="M20 4c5 6 6 9 6 12a6 6 0 0 1-12 0c0-3 1-6 6-12z"/><path class="bowl" d="M5 24h30c-1 7-7 11-15 11S6 31 5 24z"/></svg>`;
 const paras = (ps) => ps.map((p) => `<p>${p}</p>`).join("\n");
@@ -151,6 +160,7 @@ const page = (t) => `<!doctype html>
 </div></header>
 <main>
 ${section("work", t.doneH, `<dl class="events">\n${t.done.map(([d, x]) => `<div><dt>${d}</dt><dd>${x}</dd></div>`).join("\n")}\n</dl>`)}
+${section("pictures", t.picH, `<p>${t.pic}</p>\n<iframe class="post" src="https://www.linkedin.com/embed/feed/update/${POST}" title="${t.picH}" loading="lazy" allowfullscreen></iframe>\n<p><a href="https://www.linkedin.com/feed/update/${POST}">${t.picLink}</a></p>`)}
 ${section("scholarship", t.howH, `<ol class="steps">\n${t.how.map(([h, x]) => `<li><h3>${h}</h3>${x}</li>`).join("\n")}\n</ol>`)}
 ${section("funding", t.payH, paras(t.pay))}
 ${section("centres", t.pcH, `${paras(t.pc)}\n<h3 class="places-title">${t.placesH}</h3>\n<ul class="places">${t.places.map((p) => `<li>${p}</li>`).join("")}</ul>\n<p>${t.placesNote}</p>`)}

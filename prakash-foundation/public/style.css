@@ -73,6 +73,8 @@ sup a { text-decoration: none; padding: 0 0.15em; }
   .events > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: baseline; }
 }
 
+.post { display: block; width: 100%; max-width: 31.5rem; height: 42rem; border: 1px solid var(--rule); background: #fff; margin: 0 0 1rem; }
+
 .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
 .steps li { counter-increment: s; position: relative; padding: 0 0 1.5rem 3.25rem; max-width: 62ch; }
 .steps li::before {
