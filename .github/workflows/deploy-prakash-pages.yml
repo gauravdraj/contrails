@@ -1,7 +1,7 @@
 name: Deploy prakashfoundation.pages.dev
 
-# Publishes the private repo gauravdraj/prakash-foundation, a different site
-# from prakash-foundation/ here. It runs from this repo because the
+# Publishes the private repo gauravdraj/prakash-foundation.
+# It runs from this repo because the
 # CLOUDFLARE_API_TOKEN secret is here. Run it after a push to that repo.
 
 on:

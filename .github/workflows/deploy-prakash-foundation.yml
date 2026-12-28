@@ -1,36 +1,21 @@
-name: Deploy prakashfoundation.gauravraj.tech
+name: Remove prakashfoundation.gauravraj.tech
 
-# Static information site for the Prakash Foundation, Dhanbad. Lives here only
-# because this repo holds the CLOUDFLARE_API_TOKEN secret; it shares nothing
-# with Contrails.
+# One run: deletes the Worker and its custom domain. The site now lives in
+# gauravdraj/prakash-foundation, at prakashfoundation.pages.dev.
 
 on:
   push:
     branches: [main]
     paths:
-      - "prakash-foundation/**"
       - ".github/workflows/deploy-prakash-foundation.yml"
-  workflow_dispatch:
 
 jobs:
-  deploy:
+  remove:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: node --test prakash-foundation/site.test.js
-      - name: Deploy
-        working-directory: prakash-foundation
-        env:
+      - env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: npx --yes wrangler@4 deploy
-      - name: Probe
-        run: |
-          for i in 1 2 3 4 5 6 7 8 9; do
-            if curl -fsS https://prakashfoundation.gauravraj.tech/ | grep -q 'Helping girls in Dhanbad'; then exit 0; fi
-            sleep 20
-          done
-          echo "::error::prakashfoundation.gauravraj.tech did not serve the site"
-          exit 1
+        run: npx --yes wrangler@4 delete --name prakash-foundation --force
