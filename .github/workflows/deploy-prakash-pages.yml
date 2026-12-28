@@ -1,0 +1,43 @@
+name: Deploy prakashfoundation.pages.dev
+
+# Publishes the private repo gauravdraj/prakash-foundation, a different site
+# from prakash-foundation/ here. It runs from this repo because the
+# CLOUDFLARE_API_TOKEN secret is here. Run it after a push to that repo.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/deploy-prakash-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: gauravdraj/prakash-foundation
+          ssh-key: ${{ secrets.PRAKASH_FOUNDATION_DEPLOY_KEY }}
+          persist-credentials: false
+          path: site
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Keep the earlier Hindi address working
+        run: printf '/hi /hindi 302\n/hi/ /hindi 302\n' > site/_redirects
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 pages deploy site --project-name prakashfoundation --branch main
+      - name: Probe
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9; do
+            if curl -fsS https://prakashfoundation.pages.dev/ | cmp -s - site/index.html; then exit 0; fi
+            sleep 20
+          done
+          echo "::error::prakashfoundation.pages.dev is not serving the latest page"
+          exit 1
